@@ -118,16 +118,19 @@ function defineLevels(list: LevelInput[]): LevelDef[] {
  *   photo: 'ma-photo.webp',
  */
 /*
- * Équilibrage : le nombre de tirs vient de parties simulées par un joueur
- * automatique (3 à 6 parties par niveau) : il est fixé un peu au-dessus de
- * la partie la plus longue observée. L'objectif de révélation se mesure sur la
- * zone de la photographie uniquement.
+ * Équilibrage (10 parties simulées par niveau, joueur automatique) :
+ * - objectif : part croissante du maximum réellement atteignable avant que le
+ *   plateau soit vidé (environ 55 % de ce maximum au niveau 1, 88 % au 12) ;
+ * - tirs : très larges au début (niveau 1 : plus du double de la partie la
+ *   plus longue), puis de plus en plus justes (fin : à peine plus que la
+ *   partie la plus longue observée).
+ * L'objectif de révélation se mesure sur la zone de la photographie uniquement.
  * Après tout changement de couleurs, rangées, murs ou objectif, rejouer le
  * niveau pour vérifier qu'il reste gagnable.
  */
 export const LEVELS: LevelDef[] = defineLevels([
-  { title: 'La rose et la montre', photo: 'serge-belmont-01.webp', music: 'soiree-de-paris.mp3', difficulty: 'facile', pattern: 'plein', colors: 4, rows: 6, shots: 24, target: 70, seed: 101 },
-  { title: 'Terrasse sur la mer', photo: 'serge-belmont-02.webp', music: 'nostalgie-d-antan.mp3', difficulty: 'facile', pattern: 'pyramide', colors: 4, rows: 8, shots: 26, target: 55, seed: 202 },
+  { title: 'La rose et la montre', photo: 'serge-belmont-01.webp', music: 'soiree-de-paris.mp3', difficulty: 'facile', pattern: 'plein', colors: 4, rows: 6, shots: 24, target: 40, seed: 101 },
+  { title: 'Terrasse sur la mer', photo: 'serge-belmont-02.webp', music: 'nostalgie-d-antan.mp3', difficulty: 'facile', pattern: 'pyramide', colors: 4, rows: 8, shots: 22, target: 42, seed: 202 },
   /*
    * Les murs sont tous placés dans la partie haute, au milieu des boules,
    * jamais entre le canon et le plateau. Leur nombre augmente avec le niveau :
@@ -135,12 +138,12 @@ export const LEVELS: LevelDef[] = defineLevels([
    */
   // Niveau 3 — 1 mur : un pilier central descend du plafond.
   {
-    title: 'Clair de lune', photo: 'serge-belmont-03.webp', music: 'nuit-douce.mp3', difficulty: 'facile', pattern: 'plein', colors: 5, rows: 7, shots: 26, target: 72, seed: 303,
+    title: 'Clair de lune', photo: 'serge-belmont-03.webp', music: 'nuit-douce.mp3', difficulty: 'facile', pattern: 'plein', colors: 5, rows: 7, shots: 22, target: 52, seed: 303,
     walls: [{ type: 'v', col: 5.75, row: 0, len: 3 }],
   },
   // Niveau 4 — 2 murs : deux piliers découpent trois alcôves.
   {
-    title: 'Lecture au couchant', photo: 'serge-belmont-04.webp', music: 'nostalgie-d-antan-8.mp3', difficulty: 'facile', pattern: 'plein', colors: 4, rows: 8, shots: 28, target: 68, seed: 404,
+    title: 'Lecture au couchant', photo: 'serge-belmont-04.webp', music: 'nostalgie-d-antan-8.mp3', difficulty: 'facile', pattern: 'plein', colors: 4, rows: 8, shots: 22, target: 60, seed: 404,
     walls: [
       { type: 'v', col: 3, row: 0, len: 3.5 },
       { type: 'v', col: 8.5, row: 0, len: 3.5 },
@@ -148,7 +151,7 @@ export const LEVELS: LevelDef[] = defineLevels([
   },
   // Niveau 5 — 2 murs : un T suspendu au plafond, des boules posées sur ses bras.
   {
-    title: 'La rose blanche', photo: 'serge-belmont-05.webp', music: 'april-sur-l-ile-1.mp3', difficulty: 'moyen', pattern: 'plein', colors: 5, rows: 8, shots: 22, target: 75, seed: 505,
+    title: 'La rose blanche', photo: 'serge-belmont-05.webp', music: 'april-sur-l-ile-1.mp3', difficulty: 'moyen', pattern: 'plein', colors: 5, rows: 8, shots: 22, target: 65, seed: 505,
     walls: [
       { type: 'v', col: 5.75, row: 0, len: 4.35 },
       { type: 'h', row: 4, col: 4.25, len: 3 },
@@ -156,7 +159,7 @@ export const LEVELS: LevelDef[] = defineLevels([
   },
   // Niveau 6 — 3 murs : deux corniches et un pilier flottant.
   {
-    title: 'Crépuscule', photo: 'serge-belmont-11.webp', music: 'nostalgie-d-antan-5.mp3', difficulty: 'moyen', pattern: 'plein', colors: 5, rows: 8, shots: 34, target: 78, seed: 606,
+    title: 'Crépuscule', photo: 'serge-belmont-11.webp', music: 'nostalgie-d-antan-5.mp3', difficulty: 'moyen', pattern: 'plein', colors: 5, rows: 8, shots: 28, target: 66, seed: 606,
     walls: [
       { type: 'h', row: 3, col: 1, len: 2.5 },
       { type: 'h', row: 3, col: 8, len: 2.5 },
@@ -165,7 +168,7 @@ export const LEVELS: LevelDef[] = defineLevels([
   },
   // Niveau 7 — 4 murs : une niche en C ouverte vers le bord gauche, et un pilier.
   {
-    title: 'La lettre', photo: 'serge-belmont-07.webp', music: 'april-sur-l-ile-3.mp3', difficulty: 'moyen', pattern: 'plein', colors: 5, rows: 9, shots: 36, target: 76, seed: 707,
+    title: 'La lettre', photo: 'serge-belmont-07.webp', music: 'april-sur-l-ile-3.mp3', difficulty: 'moyen', pattern: 'plein', colors: 5, rows: 9, shots: 28, target: 70, seed: 707,
     walls: [
       { type: 'h', row: 2, col: 2.1, len: 2.5 },
       { type: 'h', row: 5, col: 2.1, len: 2.5 },
@@ -175,7 +178,7 @@ export const LEVELS: LevelDef[] = defineLevels([
   },
   // Niveau 8 — 4 murs : une croix centrale et deux piliers.
   {
-    title: 'Sous le grand arbre', photo: 'serge-belmont-08.webp', music: 'nostalgie-d-antan-1.mp3', difficulty: 'moyen', pattern: 'plein', colors: 5, rows: 9, shots: 26, target: 72, seed: 808,
+    title: 'Sous le grand arbre', photo: 'serge-belmont-08.webp', music: 'nostalgie-d-antan-1.mp3', difficulty: 'moyen', pattern: 'plein', colors: 5, rows: 9, shots: 30, target: 72, seed: 808,
     walls: [
       { type: 'h', row: 4, col: 4, len: 3.5 },
       { type: 'v', col: 5.75, row: 2.2, len: 3.6 },
@@ -185,7 +188,7 @@ export const LEVELS: LevelDef[] = defineLevels([
   },
   // Niveau 9 — 5 murs : des corniches en escalier.
   {
-    title: 'Jour de pluie', photo: 'serge-belmont-09.webp', music: 'rue-de-la-pluie-2.mp3', difficulty: 'difficile', pattern: 'plein', colors: 5, rows: 9, shots: 24, target: 58, seed: 909,
+    title: 'Jour de pluie', photo: 'serge-belmont-09.webp', music: 'rue-de-la-pluie-2.mp3', difficulty: 'difficile', pattern: 'plein', colors: 5, rows: 9, shots: 30, target: 73, seed: 909,
     walls: [
       { type: 'h', row: 2, col: 0.5, len: 2 },
       { type: 'h', row: 4, col: 3, len: 2 },
@@ -196,7 +199,7 @@ export const LEVELS: LevelDef[] = defineLevels([
   },
   // Niveau 10 — 6 murs : deux niches en C, ouvertes chacune vers son bord.
   {
-    title: 'L’accordéon', photo: 'serge-belmont-10.webp', music: 'soir-d-ete.mp3', difficulty: 'difficile', pattern: 'plein', colors: 5, rows: 9, shots: 44, target: 56, seed: 1010,
+    title: 'L’accordéon', photo: 'serge-belmont-10.webp', music: 'soir-d-ete.mp3', difficulty: 'difficile', pattern: 'plein', colors: 5, rows: 9, shots: 46, target: 72, seed: 1010,
     walls: [
       { type: 'h', row: 2, col: 1.8, len: 2.6 },
       { type: 'h', row: 5, col: 1.8, len: 2.6 },
@@ -208,7 +211,7 @@ export const LEVELS: LevelDef[] = defineLevels([
   },
   // Niveau 11 — 7 murs : trois piliers et quatre corniches en quinconce.
   {
-    title: 'La valse', photo: 'serge-belmont-06.webp', music: 'rue-de-la-pluie.mp3', difficulty: 'difficile', pattern: 'plein', colors: 5, rows: 9, shots: 40, target: 76, seed: 1111,
+    title: 'La valse', photo: 'serge-belmont-06.webp', music: 'rue-de-la-pluie.mp3', difficulty: 'difficile', pattern: 'plein', colors: 5, rows: 9, shots: 36, target: 78, seed: 1111,
     walls: [
       { type: 'v', col: 2.9, row: 0, len: 2 },
       { type: 'v', col: 5.75, row: 0, len: 3 },
@@ -221,7 +224,7 @@ export const LEVELS: LevelDef[] = defineLevels([
   },
   // Niveau 12 — 8 murs : une chambre forte centrale, des piliers et des corniches.
   {
-    title: 'Promenade en bord de mer', photo: 'serge-belmont-12.webp', music: 'nostalgie-d-antan-3.mp3', difficulty: 'difficile', pattern: 'plein', colors: 6, rows: 9, shots: 38, target: 78, seed: 1212,
+    title: 'Promenade en bord de mer', photo: 'serge-belmont-12.webp', music: 'nostalgie-d-antan-3.mp3', difficulty: 'difficile', pattern: 'plein', colors: 6, rows: 9, shots: 42, target: 82, seed: 1212,
     walls: [
       { type: 'h', row: 2, col: 4.2, len: 3.1 },
       { type: 'v', col: 4.35, row: 2.25, len: 2.3 },
