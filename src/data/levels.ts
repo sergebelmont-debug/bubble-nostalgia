@@ -178,7 +178,7 @@ export const LEVELS: LevelDef[] = defineLevels([
   },
   // Niveau 8 — 4 murs : une croix centrale et deux piliers.
   {
-    title: 'Sous le grand arbre', photo: 'serge-belmont-08.webp', music: 'nostalgie-d-antan-1.mp3', difficulty: 'moyen', pattern: 'plein', colors: 5, rows: 9, shots: 30, target: 74, seed: 808,
+    title: 'Sous le grand arbre', photo: 'serge-belmont-08.webp', music: 'nostalgie-d-antan-1.mp3', difficulty: 'moyen', pattern: 'plein', colors: 5, rows: 9, shots: 30, target: 73, seed: 808,
     walls: [
       { type: 'h', row: 4, col: 4, len: 3.5 },
       { type: 'v', col: 5.75, row: 2.2, len: 3.6 },
@@ -188,7 +188,7 @@ export const LEVELS: LevelDef[] = defineLevels([
   },
   // Niveau 9 — 5 murs : des corniches en escalier.
   {
-    title: 'Jour de pluie', photo: 'serge-belmont-09.webp', music: 'rue-de-la-pluie-2.mp3', difficulty: 'difficile', pattern: 'plein', colors: 5, rows: 9, shots: 32, target: 75, seed: 909,
+    title: 'Jour de pluie', photo: 'serge-belmont-09.webp', music: 'rue-de-la-pluie-2.mp3', difficulty: 'difficile', pattern: 'plein', colors: 5, rows: 9, shots: 32, target: 74, seed: 909,
     walls: [
       { type: 'h', row: 2, col: 0.5, len: 2 },
       { type: 'h', row: 4, col: 3, len: 2 },
@@ -199,7 +199,7 @@ export const LEVELS: LevelDef[] = defineLevels([
   },
   // Niveau 10 — 6 murs : deux niches en C, ouvertes chacune vers son bord.
   {
-    title: 'L’accordéon', photo: 'serge-belmont-10.webp', music: 'soir-d-ete.mp3', difficulty: 'difficile', pattern: 'plein', colors: 5, rows: 9, shots: 48, target: 76, seed: 1010,
+    title: 'L’accordéon', photo: 'serge-belmont-10.webp', music: 'soir-d-ete.mp3', difficulty: 'difficile', pattern: 'plein', colors: 5, rows: 9, shots: 48, target: 75, seed: 1010,
     walls: [
       { type: 'h', row: 2, col: 1.8, len: 2.6 },
       { type: 'h', row: 5, col: 1.8, len: 2.6 },
@@ -211,7 +211,7 @@ export const LEVELS: LevelDef[] = defineLevels([
   },
   // Niveau 11 — 7 murs : trois piliers et quatre corniches en quinconce.
   {
-    title: 'La valse', photo: 'serge-belmont-06.webp', music: 'rue-de-la-pluie.mp3', difficulty: 'difficile', pattern: 'plein', colors: 5, rows: 9, shots: 36, target: 78, seed: 1111,
+    title: 'La valse', photo: 'serge-belmont-06.webp', music: 'rue-de-la-pluie.mp3', difficulty: 'difficile', pattern: 'plein', colors: 5, rows: 9, shots: 36, target: 76, seed: 1111,
     walls: [
       { type: 'v', col: 2.9, row: 0, len: 2 },
       { type: 'v', col: 5.75, row: 0, len: 3 },
