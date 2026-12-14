@@ -125,7 +125,7 @@ export async function renderShareImage(c: ShareContent, format: ShareFormat): Pr
 
   const story = format === 'story';
   // Les stories gardent une marge en haut et en bas (barres de Facebook).
-  const top = story ? 230 : 40;
+  const top = story ? 190 : 40;
   const photoSize = story ? 800 : 540;
   const cx = w / 2;
   const maxW = w - 140;
