@@ -15,6 +15,7 @@ import { collectedCount, renderCollection } from './Collection';
 import { renderGuide } from './Guide';
 import { renderHomeArt } from './HomeArt';
 import { renderMap, totalStars } from './LevelMap';
+import { initShareSheet, openShareSheet } from './Share';
 import { HAND_SVG, hideAimHint, hideTips, showAimHint, showIntro, showWallsTip, tipFor } from './Tutorial';
 
 /** Interface HTML : accueil, carte des niveaux, barre d'état, écrans de fin de niveau. */
@@ -99,6 +100,19 @@ export function initUi(actions: UiActions): void {
   // Le classement n'apparaît que si le serveur est configuré (config/online.ts).
   $('btn-board').classList.toggle('hidden', !isOnline());
   initBoard(() => sfx.click());
+  initShareSheet(() => sfx.click());
+  $('btn-end-share').addEventListener('click', () => {
+    if (!lastEnd?.won) return;
+    sfx.click();
+    const r = lastEnd.r;
+    openShareSheet({
+      photo: photoUrl(LEVELS[r.levelIndex]) ?? homePhotoUrl(),
+      headline: t('share.imgLevel', { n: r.levelNumber }),
+      stars: r.stars,
+      detail: t('share.imgPoints', { total: num(r.score) }),
+      message: t('share.textLevel', { title: levelTitle(r.levelIndex) }),
+    });
+  });
   $('btn-board').addEventListener('click', () => {
     sfx.unlock();
     sfx.click();
@@ -398,6 +412,7 @@ export function initUi(actions: UiActions): void {
     let note = won && !r.hasNext ? t('end.allDone') : '';
     if (won && !note && isOnline() && !playerPseudo()) note = t('end.pseudoHint');
     $('end-note').textContent = note;
+    $('btn-end-share').classList.toggle('hidden', !won);
   };
 
   const showEnd = (r: LevelResult, won: boolean): void => {

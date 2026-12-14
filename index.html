@@ -172,6 +172,7 @@
             </div>
             <button id="btn-board-edit" class="link-btn" type="button" data-i18n="board.edit">Modifier</button>
           </div>
+          <button id="btn-board-share" class="share-btn hidden" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6" /><circle cx="6" cy="12" r="2.6" /><circle cx="18" cy="19" r="2.6" /><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3" /></svg><span data-i18n="share.btnRank">Partager mon classement</span></button>
         </div>
         <div id="board-scroll">
           <p id="board-status" class="collection-hint" aria-live="polite"></p>
@@ -213,6 +214,28 @@
             <button id="btn-end-map" class="btn secondary compact" type="button" aria-label="Carte des niveaux" data-i18n-aria="end.mapAria" data-i18n="end.map">Carte</button>
             <button id="btn-again" class="btn secondary" type="button">Rejouer</button>
             <button id="btn-next" class="btn primary" type="button" data-i18n="end.next">Niveau suivant</button>
+          </div>
+          <button id="btn-end-share" class="share-btn hidden" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6" /><circle cx="6" cy="12" r="2.6" /><circle cx="18" cy="19" r="2.6" /><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3" /></svg><span data-i18n="share.btn">Partager sur Facebook</span></button>
+        </div>
+      </section>
+
+      <section id="overlay-share" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="share-title">
+        <div class="end-card share-card">
+          <h3 id="share-title" data-i18n="share.title">Partager sur Facebook</h3>
+          <p data-i18n="share.sub">Faites découvrir le jeu à vos amis.</p>
+          <div class="share-options">
+            <button id="btn-share-post" class="share-opt" type="button" disabled>
+              <span class="share-frame post"><img id="share-img-post" alt="" /></span>
+              <b data-i18n="share.post">Publication</b>
+            </button>
+            <button id="btn-share-story" class="share-opt" type="button" disabled>
+              <span class="share-frame story"><img id="share-img-story" alt="" /></span>
+              <b data-i18n="share.story">Story</b>
+            </button>
+          </div>
+          <p id="share-msg" class="note" aria-live="polite"></p>
+          <div class="actions">
+            <button id="btn-share-close" class="btn secondary" type="button" data-i18n="share.close">Fermer</button>
           </div>
         </div>
       </section>

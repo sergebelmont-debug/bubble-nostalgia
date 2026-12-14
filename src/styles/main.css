@@ -1770,3 +1770,112 @@ body {
   color: var(--gold);
   font-weight: 600;
 }
+
+/* ───────── Partage (Facebook : publication ou story) ───────── */
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 12);
+  margin: calc(var(--u) * 22) auto 0;
+  padding: calc(var(--u) * 14) calc(var(--u) * 30);
+  font-family: var(--font);
+  font-size: calc(var(--u) * 27);
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(180deg, #3b8cff 0%, #1763e0 100%);
+  border: calc(var(--u) * 3) solid rgba(255, 255, 255, 0.5);
+  border-radius: calc(var(--u) * 40);
+  box-shadow: 0 calc(var(--u) * 6) 0 #0b3d99, 0 calc(var(--u) * 14) calc(var(--u) * 24) rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+.share-btn:active {
+  transform: translateY(calc(var(--u) * 3)) scale(0.97);
+}
+
+.share-btn svg {
+  width: calc(var(--u) * 32);
+  height: calc(var(--u) * 32);
+  fill: #fff;
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.board-top .share-btn {
+  display: flex;
+  margin: calc(var(--u) * 16) auto 0;
+}
+
+.share-btn.hidden,
+.board-top .share-btn.hidden {
+  display: none;
+}
+
+#overlay-share {
+  z-index: 30;
+}
+
+.share-card {
+  max-width: calc(var(--u) * 640);
+}
+
+.share-options {
+  display: flex;
+  gap: calc(var(--u) * 26);
+  justify-content: center;
+  align-items: flex-end;
+  margin-top: calc(var(--u) * 24);
+}
+
+.share-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 12);
+  padding: calc(var(--u) * 14);
+  font-family: var(--font);
+  font-size: calc(var(--u) * 28);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: calc(var(--u) * 3) solid rgba(255, 255, 255, 0.35);
+  border-radius: calc(var(--u) * 26);
+  cursor: pointer;
+}
+
+.share-opt:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.share-opt:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.share-frame {
+  display: block;
+  overflow: hidden;
+  border-radius: calc(var(--u) * 14);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.share-frame.post {
+  width: calc(var(--u) * 230);
+  height: calc(var(--u) * 230);
+}
+
+.share-frame.story {
+  width: calc(var(--u) * 166);
+  height: calc(var(--u) * 296);
+}
+
+.share-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.share-frame img:not([src]) {
+  visibility: hidden;
+}

@@ -1,6 +1,8 @@
 import { esc, num, t } from '../i18n';
 import { analytics } from '../services/Analytics';
 import { BoardError, fetchBoard, playerPseudo, setPseudo, type BoardRow } from '../services/Leaderboard';
+import { homePhotoUrl } from '../services/PhotoService';
+import { openShareSheet } from './Share';
 
 /** Écran « Classement » : pseudo du joueur et meilleurs scores cumulés. */
 const $ = <T extends HTMLElement = HTMLElement>(id: string): T => document.getElementById(id) as T;
@@ -18,6 +20,8 @@ function rowHtml(r: BoardRow): string {
 }
 
 let requestId = 0;
+/** Dernière place connue du joueur (pour le partage). */
+let myRow: BoardRow | null = null;
 
 export function renderBoard(): void {
   const status = $('board-status');
@@ -32,6 +36,8 @@ export function renderBoard(): void {
   $('board-form-msg').textContent = '';
   if (pseudo) $('board-me-name').textContent = pseudo;
   $('board-me-rank').textContent = '';
+  $('btn-board-share').classList.add('hidden');
+  myRow = null;
 
   status.textContent = t('board.loading');
   list.innerHTML = '';
@@ -42,6 +48,8 @@ export function renderBoard(): void {
       list.innerHTML = top.map(rowHtml).join('');
       status.textContent = top.length ? '' : t('board.empty');
       if (me) {
+        myRow = me;
+        $('btn-board-share').classList.remove('hidden');
         $('board-me-rank').textContent = t('board.myRank', { rank: t('rank', { n: me.rank }), total: fmt(me.total) });
         if (!top.some((r) => r.is_me)) list.insertAdjacentHTML('beforeend', `<li class="board-gap">…</li>${rowHtml({ ...me, is_me: true })}`);
       } else if (pseudo) {
@@ -84,6 +92,19 @@ export function initBoard(onClick: () => void): void {
         msg.textContent = err instanceof BoardError ? err.message : t('board.saveFailed');
       },
     );
+  });
+
+  $('btn-board-share').addEventListener('click', () => {
+    if (!myRow) return;
+    onClick();
+    const rank = t('rank', { n: myRow.rank });
+    openShareSheet({
+      photo: homePhotoUrl(),
+      headline: t('share.imgRank', { rank }),
+      stars: 0,
+      detail: t('share.imgTotal', { total: fmt(myRow.total), n: myRow.levels }),
+      message: t('share.textRank', { rank }),
+    });
   });
 
   $('btn-board-edit').addEventListener('click', () => {

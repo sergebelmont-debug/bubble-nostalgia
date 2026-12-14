@@ -94,6 +94,26 @@ export const fr = {
   'end.allDone': 'Bravo ! De nouveaux niveaux arrivent bientôt.',
   'end.pseudoHint': 'Choisissez un pseudo dans « Classement » pour comparer vos scores.',
 
+  // Partage Facebook
+  'share.btn': 'Partager sur Facebook',
+  'share.btnRank': 'Partager mon classement',
+  'share.title': 'Partager sur Facebook',
+  'share.sub': 'Choisissez le format : vos amis découvriront le jeu.',
+  'share.post': 'Publication',
+  'share.story': 'Story',
+  'share.close': 'Fermer',
+  'share.preparing': 'Préparation des images…',
+  'share.downloaded': 'Image téléchargée : ajoutez-la à votre publication Facebook.',
+  'share.storyDesktop': 'Image téléchargée : publiez-la en story depuis l’application Facebook de votre téléphone.',
+  'share.failed': 'Le partage n’a pas fonctionné. Réessayez.',
+  'share.imgLevel': 'Niveau {n} réussi !',
+  'share.imgPoints': '{total} points',
+  'share.imgRank': '{rank} au classement',
+  'share.imgTotal': '{total} points · {n} niveaux',
+  'share.imgCta': 'À vous de jouer !',
+  'share.textLevel': 'J’ai révélé « {title} » dans Bubble Nostalgia, le jeu de Serge Belmont ! À vous de jouer :',
+  'share.textRank': 'Je suis {rank} au classement de Bubble Nostalgia, le jeu de Serge Belmont ! À vous de jouer :',
+
   // Dans le jeu (canevas)
   'game.next': 'SUIVANTE',
   'game.change': 'CHANGEMENT',
